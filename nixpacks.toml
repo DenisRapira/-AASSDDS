@@ -1,12 +1,11 @@
-# Railway uses Nixpacks by default. This file pins the start command.
-
 [phases.setup]
-# python is already provided by nixpacks, but listing doesn't hurt.
-# If you use native deps (rare for this project), add them here.
-nixPkgs = ["python311"]
+nixPkgs = ["python311", "python311Packages.pip", "python311Packages.setuptools", "python311Packages.wheel"]
 
 [phases.install]
-cmds = ["pip install -r requirements.txt"]
+cmds = [
+  "python -m pip install --upgrade pip",
+  "python -m pip install -r requirements.txt"
+]
 
 [start]
 cmd = "python main.py"
